@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SPORTS TOUR 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #0f766e;
+      --dark-green: #064e3b;
+      --accent-green: #16a34a;
+      --purple: #6366f1;
+      --red: #dc2626;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #052e16 0%, #14532d 32%, #f1f5f9 32%, #f8fafc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: #f8fafc;
+      position: relative;
+      padding-bottom: 78px;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* AUTH SCREEN */
+    .auth-screen {
+      min-height: 100vh;
+      background: linear-gradient(165deg, #052e16 0%, #065f46 48%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 16px;
+      color: #fff;
+    }
+
+    .auth-logo-box {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .auth-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #0f766e);
+      border: 2px solid #86efac;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Top AppBar */
+    .topbar {
+      background: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #16a34a, #065f46);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 17px;
+      color: #0f172a;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .admin-chip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .coin-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .view {
+      display: none;
+      padding: 10px 12px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .promo-banner {
+      background: linear-gradient(120deg, #064e3b, #15803d, #0f766e);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 14px;
+      color: #fff;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .promo-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .promo-sub {
+      font-size: 12px;
+      color: #dcfce7;
+      margin-top: 3px;
+    }
+
+    .support-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .support-btn {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .live-strip {
+      background: #dc2626;
+      color: #fff;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-box {
+      background: #fff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cat-thumb {
+      height: 92px;
+      padding: 8px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .t-br { background: linear-gradient(135deg, #065f46, #16a34a); }
+    .t-surv { background: linear-gradient(135deg, #0369a1, #15803d); }
+    .t-cs { background: linear-gradient(135deg, #991b1b, #ea580c); }
+    .t-cs2 { background: linear-gradient(135deg, #1e40af, #dc2626); }
+    .t-lw2 { background: linear-gradient(135deg, #4c1d95, #be185d); }
+    .t-lw1 { background: linear-gradient(135deg, #0f172a, #0d9488); }
+
+    .cat-body {
+      padding: 8px 10px;
+      background: #fff;
+    }
+
+    .cat-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+
+    .cat-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      margin: -10px -12px 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .match-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .match-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .match-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .match-id {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .spec-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .spec-v {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .spots-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .spots-txt {
+      font-size: 12px;
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .join-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .joined-btn {
+      background: #0f172a;
+      color: #4ade80;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .extra-bar {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .starts-bar {
+      background: #f1f5f9;
+      color: #16a34a;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px;
+      border-radius: 0 0 10px 10px;
+      margin: 8px -12px -12px;
+    }
+
+    .res-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .res-tab {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .res-tab.active {
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .wallet-dark-card {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .wallet-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .wallet-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-add-money {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-withdraw-money {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-banner {
+      background: linear-gradient(135deg, #065f46, #0f766e);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+      font-size: 12px;
+    }
+
+    .menu-list-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .menu-row {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .card-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #334155;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px 0;
+      z-index: 60;
+    }
+
+    .b-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .b-item.active {
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    .b-ico {
+      font-size: 18px;
+      padding: 2px 12px;
+      border-radius: 12px;
+    }
+
+    .b-item.active .b-ico {
+      background: #ccfbf1;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .x-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN & REGISTRATION SCREEN ==================== -->
+<div class="app-frame" id="authWrapper" style="padding-bottom:0;">
+  <div class="auth-screen">
+    <div class="auth-logo-box">
+      <div class="auth-logo">KBD</div>
+      <h2 style="font-size:22px;">KBD Esports BD</h2>
+      <p style="font-size:13px;color:#bbf7d0;">Free Fire Tournament Platform</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthMode('login')">লগইন (Login)</button>
+        <button class="auth-tab-btn" id="tabBtnReg" onclick="switchAuthMode('register')">রেজিস্ট্রেশন (Register)</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginFormBox">
+        <div class="field">
+          <label>মোবাইল নাম্বার অথবা ইমেইল</label>
+          <input type="text" id="loginPhone" placeholder="017XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="loginPass" placeholder="আপনার পাসওয়ার্ড দিন" />
+        </div>
+        <button class="join-btn" style="width:100%;margin-top:4px;" onclick="handleLogin()">লগইন করুন</button>
+        <p style="text-align:center;font-size:13px;color:#64748b;margin-top:10px;">
+          অ্যাকাউন্ট নেই? <span style="color:#16a34a;font-weight:700;cursor:pointer;" onclick="switchAuthMode('register')">নতুন রেজিস্ট্রেশন করুন</span>
+        </p>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="registerFormBox" style="display:none;">
+        <div class="field">
+          <label>আপনার নাম / গেম নাম (IGN)</label>
+          <input type="text" id="regName" placeholder="যেমন: Emon4271" />
+        </div>
+        <div class="field">
+          <label>মোবাইল নাম্বার</label>
+          <input type="text" id="regPhone" placeholder="017XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label>ফ্রি ফায়ার UID</label>
+          <input type="text" id="regUid" placeholder="যেমন: 1029384756" />
+        </div>
+        <div class="field">
+          <label>নতুন পাসওয়ার্ড তৈরি করুন</label>
+          <input type="password" id="regPass" placeholder="কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড" />
+        </div>
+        <button class="join-btn" style="width:100%;margin-top:4px;" onclick="handleRegister()">রেজিস্ট্রেশন সম্পন্ন করুন</button>
+        <p style="text-align:center;font-size:13px;color:#64748b;margin-top:10px;">
+          ইতিমধ্যে অ্যাকাউন্ট আছে? <span style="color:#16a34a;font-weight:700;cursor:pointer;" onclick="switchAuthMode('login')">লগইন করুন</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN TOURNAMENT APP ==================== -->
+<div class="app-frame" id="mainAppWrapper" style="display:none;">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="brand-badge">KBD</div>
+      <span class="brand-name">KBD Esports</span>
+    </div>
+    <div class="topbar-right">
+      <button class="admin-chip" onclick="openAdminPanel()">Admin</button>
+      <div class="coin-chip" onclick="goTab('wallet')">🪙 <span id="topBalance">0</span></div>
+    </div>
+  </header>
+
+  <!-- PLAY TAB -->
+  <main id="tab-play" class="view active">
+    <div class="promo-banner" onclick="goTab('shop')">
+      <div class="promo-title">💎 KBD TOP UP — ফ্রি তে ডায়মন্ড টপআপ করতে এখানে ক্লিক করুন</div>
+      <div class="promo-sub">দ্রুত ডেলিভারি • ১০০% বিশ্বস্ত • ২৪/৭ সাপোর্ট</div>
+    </div>
+
+    <div class="support-card">
+      <div>
+        <div style="font-weight:700;font-size:14px;">কোনো সাহায্য দরকার?</div>
+        <div style="font-size:11px;color:#64748b;">• ২৪/৭ কাস্টমার সাপোর্ট</div>
+      </div>
+      <button class="support-btn" onclick="alert('Telegram / WhatsApp সাপোর্ট: ২৪/৭ সক্রিয় আছে।')">যোগাযোগ ›</button>
+    </div>
+
+    <div class="live-strip">• LIVE MATCHES - এখনই দেখুন</div>
+
+    <div class="section-heading">FREE FIRE</div>
+    <div class="cat-grid" id="categoryCards"></div>
+  </main>
+
+  <!-- MATCHES BY CATEGORY -->
+  <section id="tab-matches" class="view">
+    <div class="sub-header">
+      <button onclick="goTab('play')" style="background:none;border:none;font-size:18px;cursor:pointer;">←</button>
+      <span id="catSubTitle">BR MATCHES</span>
+    </div>
+    <div id="matchesList"></div>
+  </section>
+
+  <!-- SHOP TAB -->
+  <section id="tab-shop" class="view">
+    <div class="promo-banner">
+      <div class="promo-title">💎 KBD TOP UP</div>
+      <div class="promo-sub">১০০% বিশ্বাসের সাথে ডায়মন্ড টপআপ করুন</div>
+    </div>
+    <div class="card-panel" id="shopList"></div>
+  </section>
+
+  <!-- MY MATCHES TAB -->
+  <section id="tab-mymatches" class="view">
+    <div class="section-heading">MY MATCHES</div>
+    <div id="myMatchesList"></div>
+  </section>
+
+  <!-- RESULTS TAB -->
+  <section id="tab-results" class="view">
+    <div class="section-heading">RESULTS</div>
+    <div class="res-tabs">
+      <button class="res-tab active" id="rtab-fullmap" onclick="setResultTab('fullmap')">FF FULLMAP</button>
+      <button class="res-tab" id="rtab-cs" onclick="setResultTab('cs')">FF Clash Squad</button>
+      <button class="res-tab" id="rtab-lw" onclick="setResultTab('lw')">LoneWolf</button>
+    </div>
+    <div id="resultsList"></div>
+  </section>
+
+  <!-- WALLET TAB -->
+  <section id="tab-wallet" class="view">
+    <div class="wallet-dark-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-weight:700;">KBD Esports WALLET</span>
+        <span style="font-size:11px;opacity:0.8;">GAMING</span>
+      </div>
+      <div style="font-size:12px;opacity:0.8;margin-top:12px;">Available Balance</div>
+      <div style="font-size:28px;font-weight:700;">৳ <span id="wAvail">0</span></div>
+    </div>
+
+    <div class="wallet-split">
+      <div>
+        <div style="font-size:11px;color:#64748b;font-weight:700;">DEPOSITED</div>
+        <div style="font-size:17px;font-weight:700;color:#2563eb;">৳ <span id="wDep">0</span></div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#64748b;font-weight:700;">WINNING</div>
+        <div style="font-size:17px;font-weight:700;color:#16a34a;">৳ <span id="wWin">0</span></div>
+      </div>
+    </div>
+
+    <div class="wallet-btns">
+      <button class="btn-add-money" onclick="showWalletForm('add')">+ Add Money</button>
+      <button class="btn-withdraw-money" onclick="showWalletForm('withdraw')">Withdraw</button>
+    </div>
+
+    <div class="card-panel" id="boxAddMoney">
+      <h4 style="margin-bottom:6px;color:#4338ca;">Add Money (মিনিমাম ১৫ টাকা)</h4>
+      <div style="background:#eef2ff;padding:8px;border-radius:8px;font-size:12px;margin-bottom:8px;">
+        Send Money নাম্বার: <strong id="payNumText">01700-000000</strong>
+      </div>
+      <div class="field">
+        <label>Method</label>
+        <select id="addMethod">
+          <option>bKash</option>
+          <option>Nagad</option>
+          <option>Rocket</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Amount (Min 15 TK)</label>
+        <input type="number" id="addAmt" placeholder="15" min="15" />
+      </div>
+      <div class="field">
+        <label>Sender Number & TrxID</label>
+        <input type="text" id="addTrx" placeholder="017XXXXXXXX - Trx123" />
+      </div>
+      <button class="btn-add-money" style="width:100%;" onclick="doAddMoney()">Submit Deposit</button>
+    </div>
+
+    <div class="card-panel" id="boxWithdraw">
+      <h4 style="margin-bottom:6px;color:#059669;">Withdraw Money (MINIMUM WITHDRAW 100 TK)</h4>
+      <div class="field">
+        <label>Select Payment Method</label>
+        <select id="wdMethod">
+          <option>bKash</option>
+          <option>Nagad</option>
+          <option>Rocket</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mobile Number</label>
+        <input type="text" id="wdNum" placeholder="017XXXXXXXX" />
+      </div>
+      <div class="field">
+        <label>Amount to Withdraw (Min 100 TK)</label>
+        <input type="number" id="wdAmt" placeholder="100" min="100" />
+      </div>
+      <button class="btn-withdraw-money" style="width:100%;" onclick="doWithdraw()">Withdraw Money</button>
+    </div>
+
+    <div class="card-panel">
+      <h4 style="margin-bottom:8px;">Transaction History</h4>
+      <div id="txList" style="font-size:12px;"></div>
+    </div>
+  </section>
+
+  <!-- PROFILE TAB -->
+  <section id="tab-profile" class="view">
+    <div class="profile-banner">
+      <div style="font-size:18px;font-weight:700;" id="profName">Emon4271</div>
+      <div style="font-size:12px;opacity:0.9;">UID: <span id="profUid">1029384756</span> | Phone: <span id="profPhone">01700000000</span></div>
+      <div class="profile-stats">
+        <div>
+          <strong id="profJoinedCount">0</strong>
+          <div>ম্যাচ জয়েন করেছেন</div>
+        </div>
+        <div>
+          <strong>BDT <span id="profBdt">0</span></strong>
+          <div>ব্যালেন্স</div>
+        </div>
+        <div>
+          <strong><span id="profWon">0</span> TK</strong>
+          <div>এখন পর্যন্ত জিতেছেন</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-list-card">
+      <div class="menu-row" onclick="goTab('wallet')"><span>💳 Wallet</span><span>›</span></div>
+      <div class="menu-row" onclick="goTab('wallet')"><span>💸 Withdraw (Min 100 TK)</span><span>›</span></div>
+      <div class="menu-row" onclick="goTab('wallet')"><span>🧾 Transaction History</span><span>›</span></div>
+      <div class="menu-row" onclick="openProfileEdit()"><span>👤 My Profile (নাম/UID বদলান)</span><span>›</span></div>
+      <div class="menu-row" onclick="alert('টুর্নামেন্ট নিয়ম: হ্যাক/প্যানেল/টিম-আপ সম্পূর্ণ নিষিদ্ধ। রুম পাসওয়ার্ড অন্যকে দিলে আইডি ব্যান হতে পারে।')"><span>📘 All Rules</span><span>›</span></div>
+      <div class="menu-row" onclick="alert('Top Players: 1. Emon4271 | 2. BD_Sniper | 3. KBD_Rafi')"><span>🏆 Top Players</span><span>›</span></div>
+      <div class="menu-row" onclick="openAdminPanel()"><span>🛡️ Admin Panel</span><span>›</span></div>
+      <div class="menu-row" style="color:#dc2626;" onclick="handleLogout()"><span>🚪 লগআউট (Logout)</span><span>›</span></div>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-bar">
+    <button class="b-item" id="b-shop" onclick="goTab('shop')"><span class="b-ico">🛍️</span><span>Shop</span></button>
+    <button class="b-item active" id="b-play" onclick="goTab('play')"><span class="b-ico">🎮</span><span>Play</span></button>
+    <button class="b-item" id="b-mymatches" onclick="goTab('mymatches')"><span class="b-ico">📋</span><span>My Matches</span></button>
+    <button class="b-item" id="b-results" onclick="goTab('results')"><span class="b-ico">📊</span><span>Results</span></button>
+    <button class="b-item" id="b-profile" onclick="goTab('profile')"><span class="b-ico">👤</span><span>Profile</span></button>
+  </nav>
+</div>
+
+<!-- ROOM MODAL -->
+<div class="modal-bg" id="roomModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <strong>Room Details (ID & Password)</strong>
+      <button class="x-btn" onclick="closeM('roomModal')">✕</button>
+    </div>
+    <div id="roomModalContent"></div>
+  </div>
+</div>
+
+<!-- PROFILE EDIT MODAL -->
+<div class="modal-bg" id="profModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <strong>Edit Profile</strong>
+      <button class="x-btn" onclick="closeM('profModal')">✕</button>
+    </div>
+    <div class="field">
+      <label>Player Name</label>
+      <input type="text" id="editName" />
+    </div>
+    <div class="field">
+      <label>Free Fire UID</label>
+      <input type="text" id="editUid" />
+    </div>
+    <button class="join-btn" style="width:100%;" onclick="saveProf()">Save</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <strong>Admin Panel</strong>
+      <button class="x-btn" onclick="closeM('adminModal')">✕</button>
+    </div>
+
+    <div id="admLoginView">
+      <div class="field">
+        <label>Admin Password</label>
+        <input type="password" id="admPassInput" placeholder="Enter admin password" />
+      </div>
+      <button class="join-btn" style="width:100%;" onclick="checkAdminPass()">Login Admin</button>
+    </div>
+
+    <div id="admMainView" style="display:none;">
+      <div class="card-panel">
+        <h4 style="margin-bottom:6px;">Payment Number</h4>
+        <div class="field">
+          <input type="text" id="admPayNumInput" />
+        </div>
+        <button class="join-btn" style="width:100%;" onclick="savePayNum()">Update Number</button>
+      </div>
+
+      <div class="card-panel">
+        <h4 style="margin-bottom:6px;">Create Match</h4>
+        <div class="field">
+          <label>Category</label>
+          <select id="newCat">
+            <option value="br">BR MATCH</option>
+            <option value="surv">BR SURVIVAL</option>
+            <option value="cs">Clash Squad</option>
+            <option value="cs2">CS 2 VS 2</option>
+            <option value="lw2">Lone Wolf 2v2</option>
+            <option value="lw1">Lone Wolf 1v1</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Match Title</label>
+          <input type="text" id="newTitle" placeholder="Duo Time | Mobile | Regular" />
+        </div>
+        <div class="field">
+          <label>Entry Fee (TK)</label>
+          <input type="number" id="newFee" value="10" />
+        </div>
+        <div class="field">
+          <label>Win Prize</label>
+          <input type="text" id="newPrize" value="405 TK" />
+        </div>
+        <div class="field">
+          <label>Per Kill</label>
+          <input type="text" id="newKill" value="5 TK" />
+        </div>
+        <div class="field">
+          <label>Total Spots (e.g. 48 or 50)</label>
+          <input type="number" id="newSpots" value="48" />
+        </div>
+        <div class="field">
+          <label>Starts In Text</label>
+          <input type="text" id="newStarts" value="01h:15m:00s" />
+        </div>
+        <button class="join-btn" style="width:100%;" onclick="addNewMatch()">Add Match</button>
+      </div>
+
+      <div class="card-panel">
+        <h4 style="margin-bottom:6px;">Set Room ID & Password</h4>
+        <div id="admRoomEditor"></div>
+      </div>
+
+      <div class="card-panel">
+        <h4 style="margin-bottom:6px;">Pending Transactions</h4>
+        <div id="admTxEditor" style="font-size:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASSWORD = "emon4271";
+
+  const cats = [
+    { id: "br", name: "BR MATCH", art: "FREE FIRE\nBATTLE ROYALE", cls: "t-br" },
+    { id: "surv", name: "BR SURVIVAL", art: "BR SOLO\nSURVIVAL", cls: "t-surv" },
+    { id: "cs", name: "Clash Squad", art: "CLASH\nSQUAD", cls: "t-cs" },
+    { id: "cs2", name: "CS 2 VS 2", art: "CS\n2 VS 2", cls: "t-cs2" },
+    { id: "lw2", name: "Lone Wolf 2v2", art: "LONE WOLF\n2 VS 2", cls: "t-lw2" },
+    { id: "lw1", name: "Lone Wolf 1v1", art: "LONE WOLF\n1 VS 1", cls: "t-lw1" }
+  ];
+
+  let usersList = JSON.parse(localStorage.getItem("kbd_users_list")) || [
+    { name: "Emon4271", phone: "01700000000", uid: "1029384756", pass: "123456" }
+  ];
+
+  let currentUser = JSON.parse(localStorage.getItem("kbd_current_user")) || null;
+
+  let db = JSON.parse(localStorage.getItem("kbd_v4_db")) || {
+    balance: 20,
+    deposited: 20,
+    winning: 0,
+    payNumber: "01700-000000",
+    joined: [],
+    matches: [
+      {
+        id: 168400,
+        cat: "br",
+        title: "Duo Time | Mobile | Regular",
+        date: "2026-12-14 at 10:20 AM",
+        prize: "405 TK",
+        entryType: "Duo",
+        fee: 10,
+        perKill: "5 TK",
+        map: "Bermuda",
+        version: "MOBILE",
+        maxSpots: 48,
+        joinedCount: 1,
+        startsIn: "01h:11m:43s",
+        roomId: "99281746",
+        roomPass: "KBD77"
+      },
+      {
+        id: 168401,
+        cat: "br",
+        title: "Solo Time | Mobile | Regular",
+        date: "2026-12-14 at 10:40 AM",
+        prize: "405 TK",
+        entryType: "Solo",
+        fee: 10,
+        perKill: "5 TK",
+        map: "Bermuda",
+        version: "MOBILE",
+        maxSpots: 48,
+        joinedCount: 0,
+        startsIn: "02h:51m:41s",
+        roomId: "",
+        roomPass: ""
+      },
+      {
+        id: 168426,
+        cat: "cs",
+        title: "CS 4 VS 4 | Mobile | Regular",
+        date: "2026-12-14 at 11:00 AM",
+        prize: "320 TK",
+        entryType: "Solo",
+        fee: 50,
+        perKill: "0 TK",
+        map: "Bermuda",
+        version: "MOBILE",
+        maxSpots: 8,
+        joinedCount: 0,
+        startsIn: "02h:11m:35s",
+        roomId: "44112233",
+        roomPass: "CS88"
+      },
+      {
+        id: 168450,
+        cat: "lw2",
+        title: "Lone Wolf 2 VS 2 | [ 1,3 Vs 2,4 ]",
+        date: "2026-12-13 at 11:00 pm",
+        prize: "150 TK",
+        entryType: "Solo",
+        fee: 50,
+        perKill: "0 TK",
+        map: "Bermuda",
+        version: "MOBILE",
+        maxSpots: 4,
+        joinedCount: 2,
+        startsIn: "00h:45m:10s",
+        roomId: "66778899",
+        roomPass: "LW22"
+      }
+    ],
+    results: [
+      { group: "fullmap", title: "Duo Time | Mobile | Regular", date: "2026-12-13 at 08:20 PM", prize: "405 TK", type: "Solo", fee: 10, kill: 5, map: "Bermuda" },
+      { group: "cs", title: "CS 4 VS 4 | Mobile | Regular", date: "2026-12-13 at 09:00 PM", prize: "320 TK", type: "Solo", fee: 50, kill: 0, map: "Bermuda" },
+      { group: "lw", title: "Lone Wolf 2 VS 2 | [ 1,3 Vs 2,4 ]", date: "2026-12-13 at 11:00 pm", prize: "150 TK", type: "Solo", fee: 50, kill: 0, map: "Bermuda" }
+    ],
+    tx: []
+  };
+
+  let curCat = "br";
+  let curResTab = "fullmap";
+
+  function switchAuthMode(mode) {
+    document.getElementById("tabBtnLogin").classList.toggle("active", mode === "login");
+    document.getElementById("tabBtnReg").classList.toggle("active", mode === "register");
+    document.getElementById("loginFormBox").style.display = mode === "login" ? "block" : "none";
+    document.getElementById("registerFormBox").style.display = mode === "register" ? "block" : "none";
+  }
+
+  function handleRegister() {
+    const name = document.getElementById("regName").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const uid = document.getElementById("regUid").value.trim();
+    const pass = document.getElementById("regPass").value.trim();
+
+    if (!name || !phone || !uid || pass.length < 4) {
+      return alert("সঠিকভাবে নাম, মোবাইল নাম্বার, UID এবং কমপক্ষে ৪ সংখ্যার পাসওয়ার্ড দিন!");
+    }
+    if (usersList.some(u => u.phone === phone)) {
+      return alert("এই মোবাইল নাম্বার দিয়ে আগেই রেজিস্ট্রেশন করা আছে! লগইন করুন।");
+    }
+
+    const newUser = { name, phone, uid, pass };
+    usersList.push(newUser);
+    localStorage.setItem("kbd_users_list", JSON.stringify(usersList));
+
+    currentUser = newUser;
+    localStorage.setItem("kbd_current_user", JSON.stringify(currentUser));
+    alert("রেজিস্ট্রেশন সফল হয়েছে! স্বাগতম " + name);
+    checkAuthSession();
+  }
+
+  function handleLogin() {
+    const phone = document.getElementById("loginPhone").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+
+    const found = usersList.find(u => u.phone === phone && u.pass === pass);
+    if (!found) {
+      return alert("মোবাইল নাম্বার অথবা পাসওয়ার্ড ভুল হয়েছে! নতুন হলে Register ট্যাব থেকে অ্যাকাউন্ট খুলুন।");
+    }
+
+    currentUser = found;
+    localStorage.setItem("kbd_current_user", JSON.stringify(currentUser));
+    checkAuthSession();
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    localStorage.removeItem("kbd_current_user");
+    checkAuthSession();
+  }
+
+  function checkAuthSession() {
+    if (currentUser) {
+      document.getElementById("authWrapper").style.display = "none";
+      document.getElementById("mainAppWrapper").style.display = "block";
+      render();
+    } else {
+      document.getElementById("authWrapper").style.display = "block";
+      document.getElementById("mainAppWrapper").style.display = "none";
+    }
+  }
+
+  function persist() {
+    localStorage.setItem("kbd_v4_db", JSON.stringify(db));
+    render();
+  }
+
+  function render() {
+    if (!currentUser) return;
+    document.getElementById("topBalance").innerText = db.balance;
+    document.getElementById("wAvail").innerText = db.balance;
+    document.getElementById("wDep").innerText = db.deposited;
+    document.getElementById("wWin").innerText = db.winning;
+    document.getElementById("payNumText").innerText = db.payNumber;
+    document.getElementById("admPayNumInput").value = db.payNumber;
+
+    document.getElementById("profName").innerText = currentUser.name;
+    document.getElementById("profUid").innerText = currentUser.uid;
+    document.getElementById("profPhone").innerText = currentUser.phone;
+    document.getElementById("profJoinedCount").innerText = db.joined.length;
+    document.getElementById("profBdt").innerText = db.balance;
+    document.getElementById("profWon").innerText = db.winning;
+
+    renderCats();
+    renderMatches(curCat);
+    renderMyMatches();
+    renderResults();
+    renderShop();
+    renderTx();
+    renderAdminEditors();
+  }
+
+  function renderCats() {
+    const el = document.getElementById("categoryCards");
+    el.innerHTML = cats.map(c => {
+      const cnt = db.matches.filter(m => m.cat === c.id).length;
+      return `
+        <div class="cat-box" onclick="openCatMatches('${c.id}', '${c.name.toUpperCase()}')">
+          <div class="cat-thumb ${c.cls}">
+            <span style="font-size:10px;background:rgba(0,0,0,0.45);padding:2px 6px;border-radius:4px;width:fit-content;">FREE FIRE</span>
+            <div style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;line-height:1.1;">${c.art.replace("\n", "<br>")}</div>
+          </div>
+          <div class="cat-body">
+            <div class="cat-title">${c.name}</div>
+            <div class="cat-meta">${cnt} matches found</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openCatMatches(catId, title) {
+    curCat = catId;
+    document.getElementById("catSubTitle").innerText = title + "ES";
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("tab-matches").classList.add("active");
+    renderMatches(catId);
+  }
+
+  function matchCardHtml(m) {
+    const isJ = db.joined.includes(m.id);
+    const left = Math.max(0, m.maxSpots - m.joinedCount);
+    return `
+      <div class="match-item">
+        <div class="match-head">
+          <div>
+            <div class="match-name">${m.title}</div>
+            <div class="match-date">${m.date}</div>
+          </div>
+          <div class="match-id">#${m.id}</div>
+        </div>
+
+        <div class="specs-grid">
+          <div><div class="spec-lbl">WIN PRIZE</div><div class="spec-v">${m.prize}</div></div>
+          <div><div class="spec-lbl">ENTRY TYPE</div><div class="spec-v">${m.entryType}</div></div>
+          <div><div class="spec-lbl">ENTRY FEE</div><div class="spec-v">${m.fee} TK</div></div>
+          <div><div class="spec-lbl">PER KILL</div><div class="spec-v">${m.perKill}</div></div>
+          <div><div class="spec-lbl">MAP</div><div class="spec-v">${m.map}</div></div>
+          <div><div class="spec-lbl">VERSION</div><div class="spec-v">${m.version}</div></div>
+        </div>
+
+        <div class="spots-row">
+          <span class="spots-txt">Only ${left} spots are left ${m.joinedCount}/${m.maxSpots}</span>
+          ${isJ
+            ? `<button class="joined-btn" disabled>Joined ✓</button>`
+            : `<button class="join-btn" onclick="joinOne(${m.id})">Join</button>`
+          }
+        </div>
+
+        <div class="extra-bar">
+          <span onclick="openRoom(${m.id})">🔑 Room Details ▾</span>
+          <span onclick="alert('Prize Pool: ${m.prize} | Per Kill: ${m.perKill}')">🏆 Total Prize Details ▾</span>
+        </div>
+
+        <div class="starts-bar">⏱ STARTS IN - ${m.startsIn}</div>
+      </div>
+    `;
+  }
+
+  function renderMatches(catId) {
+    const box = document.getElementById("matchesList");
+    const list = db.matches.filter(m => m.cat === catId);
+    box.innerHTML = list.length ? list.map(matchCardHtml).join("") : `<div class="card-panel" style="text-align:center;">No matches available.</div>`;
+  }
+
+  function joinOne(id) {
+    const m = db.matches.find(x => x.id === id);
+    if (!m) return;
+    if (db.joined.includes(id)) return alert("ইতিমধ্যে জয়েন করেছেন!");
+    if (m.joinedCount >= m.maxSpots) return alert("সব স্লট পূর্ণ হয়ে গেছে!");
+    if (db.balance < m.fee) {
+      alert("ব্যালেন্স কম! আগে Add Money করুন (মিনিমাম ১৫ টাকা)।");
+      goTab("wallet");
+      return;
+    }
+    db.balance -= m.fee;
+    m.joinedCount += 1;
+    db.joined.push(id);
+    db.tx.unshift({ title: "Match Join #" + m.id, amt: -m.fee, status: "Approved" });
+    persist();
+    alert("ম্যাচে জয়েন সম্পন্ন হয়েছে!");
+  }
+
+  function openRoom(id) {
+    const m = db.matches.find(x => x.id === id);
+    const isJ = db.joined.includes(id);
+    const box = document.getElementById("roomModalContent");
+    if (!isJ) {
+      box.innerHTML = `<p style="color:#dc2626;font-weight:600;">🔒 শুধুমাত্র যারা ম্যাচে Join করেছে তারাই Room ID ও Password দেখতে পারবে।</p>`;
+    } else if (!m.roomId || !m.roomPass) {
+      box.innerHTML = `<p>⏳ রুম আইডি ও পাসওয়ার্ড এখনো অ্যাডমিন দেননি। ম্যাচ শুরুর আগে এখানে দেখা যাবে।</p>`;
+    } else {
+      box.innerHTML = `
+        <p style="margin-bottom:8px;"><strong>Room ID:</strong> ${m.roomId}</p>
+        <p style="margin-bottom:8px;"><strong>Password:</strong> <span style="color:#dc2626;font-weight:700;">${m.roomPass}</span></p>
+        <p style="font-size:12px;color:#64748b;">এই তথ্য শুধু জয়েন করা প্লেয়ারদের জন্য।</p>
+      `;
+    }
+    document.getElementById("roomModal").classList.add("open");
+  }
+
+  function renderMyMatches() {
+    const box = document.getElementById("myMatchesList");
+    const list = db.matches.filter(m => db.joined.includes(m.id));
+    box.innerHTML = list.length ? list.map(matchCardHtml).join("") : `<div style="text-align:center;padding:40px 10px;color:#64748b;">No Matches Found</div>`;
+  }
+
+  function setResultTab(tab) {
+    curResTab = tab;
+    ["fullmap", "cs", "lw"].forEach(k => {
+      document.getElementById("rtab-" + k).classList.toggle("active", k === tab);
+    });
+    renderResults();
+  }
+
+  function renderResults() {
+    const box = document.getElementById("resultsList");
+    const list = db.results.filter(r => r.group === curResTab);
+    if (!list.length) {
+      box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Please Wait...</div>`;
+      return;
+    }
+    box.innerHTML = list.map(r => `
+      <div class="match-item">
+        <div class="match-head">
+          <div>
+            <div class="match-name">${r.title}</div>
+            <div class="match-date">${r.date}</div>
+          </div>
+          <span style="background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;">COMPLETED</span>
+        </div>
+        <div class="specs-grid">
+          <div><div class="spec-lbl">WIN PRIZE</div><div class="spec-v">${r.prize}</div></div>
+          <div><div class="spec-lbl">ENTRY TYPE</div><div class="spec-v">${r.type}</div></div>
+          <div><div class="spec-lbl">ENTRY FEE</div><div class="spec-v">${r.fee}</div></div>
+          <div><div class="spec-lbl">PER KILL</div><div class="spec-v">${r.kill}</div></div>
+          <div><div class="spec-lbl">MAP</div><div class="spec-v">${r.map}</div></div>
+          <div><div class="spec-lbl">VERSION</div><div class="spec-v">MOBILE</div></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderShop() {
+    const items = [
+      { n: "25 Diamonds UID", p: 25 },
+      { n: "115 Diamonds UID", p: 85 },
+      { n: "Weekly Membership", p: 160 }
+    ];
+    document.getElementById("shopList").innerHTML = items.map(i => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;">
+        <div><strong>${i.n}</strong><div style="font-size:11px;color:#64748b;">UID: ${currentUser.uid}</div></div>
+        <button class="join-btn" onclick="buyShop('${i.n}', ${i.p})">${i.p} TK</button>
+      </div>
+    `).join("");
+  }
+
+  function buyShop(n, p) {
+    if (db.balance < p) return alert("ব্যালেন্স কম!");
+    db.balance -= p;
+    db.tx.unshift({ title: n, amt: -p, status: "Approved" });
+    persist();
+    alert(n + " অর্ডার সম্পন্ন হয়েছে!");
+  }
+
+  function showWalletForm(mode) {
+    document.getElementById("boxAddMoney").style.display = mode === "add" ? "block" : "none";
+    document.getElementById("boxWithdraw").style.display = mode === "withdraw" ? "block" : "none";
+  }
+
+  function doAddMoney() {
+    const amt = Number(document.getElementById("addAmt").value);
+    const trx = document.getElementById("addTrx").value.trim();
+    if (amt < 15) return alert("মিনিমাম ডিপোজিট ১৫ টাকা!");
+    if (!trx) return alert("Transaction ID দিন!");
+    db.tx.unshift({ title: "Deposit (" + trx + ")", amt: amt, status: "Pending" });
+    document.getElementById("addAmt").value = "";
+    document.getElementById("addTrx").value = "";
+    persist();
+    alert("ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে!");
+  }
+
+  function doWithdraw() {
+    const num = document.getElementById("wdNum").value.trim();
+    const amt = Number(document.getElementById("wdAmt").value);
+    if (amt < 100) return alert("MINIMUM WITHDRAW 100 TK!");
+    if (!num) return alert("মোবাইল নাম্বার দিন!");
+    if (db.balance < amt) return alert("পর্যাপ্ত ব্যালেন্স নেই!");
+    db.balance -= amt;
+    db.tx.unshift({ title: "Withdraw (" + num + ")", amt: -amt, status: "Pending" });
+    document.getElementById("wdNum").value = "";
+    document.getElementById("wdAmt").value = "";
+    persist();
+    alert("উইথড্র রিকোয়েস্ট জমা হয়েছে!");
+  }
+
+  function renderTx() {
+    const box = document.getElementById("txList");
+    box.innerHTML = db.tx.length ? db.tx.map(t => `
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;">
+        <span>${t.title} (${t.status})</span>
+        <strong>${t.amt > 0 ? "+" : ""}${t.amt} TK</strong>
+      </div>
+    `).join("") : `<div style="color:#64748b;">No transactions yet.</div>`;
+  }
+
+  function goTab(tab) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".b-item").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.add("active");
+    const b = document.getElementById("b-" + tab);
+    if (b) b.classList.add("active");
+  }
+
+  function openProfileEdit() {
+    document.getElementById("editName").value = currentUser.name;
+    document.getElementById("editUid").value = currentUser.uid;
+    document.getElementById("profModal").classList.add("open");
+  }
+
+  function saveProf() {
+    currentUser.name = document.getElementById("editName").value.trim() || currentUser.name;
+    currentUser.uid = document.getElementById("editUid").value.trim() || currentUser.uid;
+    localStorage.setItem("kbd_current_user", JSON.stringify(currentUser));
+    render();
+    closeM("profModal");
+  }
+
+  function openAdminPanel() {
+    document.getElementById("admPassInput").value = "";
+    document.getElementById("adminModal").classList.add("open");
+  }
+
+  function closeM(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function checkAdminPass() {
+    if (document.getElementById("admPassInput").value === ADMIN_PASSWORD) {
+      document.getElementById("admLoginView").style.display = "none";
+      document.getElementById("admMainView").style.display = "block";
+      renderAdminEditors();
+    } else {
+      alert("ভুল পাসওয়ার্ড!");
+    }
+  }
+
+  function savePayNum() {
+    db.payNumber = document.getElementById("admPayNumInput").value.trim() || db.payNumber;
+    persist();
+    alert("পেমেন্ট নাম্বার আপডেট হয়েছে!");
+  }
+
+  function addNewMatch() {
+    db.matches.unshift({
+      id: Math.floor(170000 + Math.random() * 29000),
+      cat: document.getElementById("newCat").value,
+      title: document.getElementById("newTitle").value.trim() || "Duo Time | Mobile | Regular",
+      date: "2026-12-14 at 09:00 PM",
+      prize: document.getElementById("newPrize").value.trim() || "405 TK",
+      entryType: "Solo",
+      fee: Number(document.getElementById("newFee").value) || 10,
+      perKill: document.getElementById("newKill").value.trim() || "5 TK",
+      map: "Bermuda",
+      version: "MOBILE",
+      maxSpots: Number(document.getElementById("newSpots").value) || 48,
+      joinedCount: 0,
+      startsIn: document.getElementById("newStarts").value.trim() || "01h:00m:00s",
+      roomId: "",
+      roomPass: ""
+    });
+    persist();
+    alert("নতুন ম্যাচ যুক্ত হয়েছে!");
+  }
+
+  function renderAdminEditors() {
+    document.getElementById("admRoomEditor").innerHTML = db.matches.map(m => `
+      <div style="border:1px solid #e2e8f0;padding:7px;border-radius:8px;margin-bottom:7px;">
+        <div style="font-size:12px;font-weight:700;">#${m.id} - ${m.title} (${m.joinedCount}/${m.maxSpots})</div>
+        <div style="display:flex;gap:4px;margin-top:5px;">
+          <input id="rid_${m.id}" value="${m.roomId}" placeholder="Room ID" style="width:42%;padding:4px;font-size:12px;">
+          <input id="rpw_${m.id}" value="${m.roomPass}" placeholder="Pass" style="width:35%;padding:4px;font-size:12px;">
+          <button onclick="saveRm(${m.id})" style="width:23%;background:#16a34a;color:#fff;border:none;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;">Save</button>
+        </div>
+      </div>
+    `).join("");
+
+    const pending = db.tx.filter(t => t.status === "Pending");
+    document.getElementById("admTxEditor").innerHTML = pending.length ? pending.map(t => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f1f5f9;">
+        <span>${t.title} (${t.amt} TK)</span>
+        <button onclick="appTx('${t.title}', ${t.amt})" style="background:#16a34a;color:#fff;border:none;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;">Approve</button>
+      </div>
+    `).join("") : `<div style="color:#64748b;">No pending requests.</div>`;
+  }
+
+  function saveRm(id) {
+    const m = db.matches.find(x => x.id === id);
+    if (!m) return;
+    m.roomId = document.getElementById("rid_" + id).value.trim();
+    m.roomPass = document.getElementById("rpw_" + id).value.trim();
+    persist();
+    alert("Room ID ও Password সেভ হয়েছে!");
+  }
+
+  function appTx(title, amt) {
+    const item = db.tx.find(t => t.title === title && t.status === "Pending");
+    if (!item) return;
+    item.status = "Approved";
+    if (amt > 0) {
+      db.balance += amt;
+      db.deposited += amt;
+    }
+    persist();
+    alert("Approved!");
+  }
+
+  checkAuthSession();
+</script>
+</body>
+</html>
